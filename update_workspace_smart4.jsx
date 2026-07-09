@@ -3,6 +3,7 @@
 (function () {
     var sourceWorkspace = "smart";
     var targetWorkspace = "smart4";
+    var startupDelayMs = 1500;
 
     function showManualDeleteMessage() {
         alert(
@@ -35,6 +36,16 @@
     }
 
     try {
+        $.sleep(startupDelayMs);
+
+        if (!confirm(
+            '\u0417\u0430\u043f\u0443\u0441\u0442\u0438\u0442\u044c \u043e\u0431\u043d\u043e\u0432\u043b\u0435\u043d\u0438\u0435 workspace?\n\n' +
+            'OK - \u043e\u0431\u043d\u043e\u0432\u0438\u0442\u044c workspace "' + targetWorkspace + '" \u043d\u0430 \u043e\u0441\u043d\u043e\u0432\u0435 "' + sourceWorkspace + '".\n' +
+            'Cancel - \u043e\u0442\u043c\u0435\u043d\u0438\u0442\u044c \u0437\u0430\u043f\u0443\u0441\u043a \u0441\u043a\u0440\u0438\u043f\u0442\u0430.'
+        )) {
+            return;
+        }
+
         var switched = app.switchWorkspace(sourceWorkspace);
 
         if (!switched) {
